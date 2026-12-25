@@ -632,11 +632,11 @@ button{cursor:pointer;background:none;border:0}
 const F = window.F = {};
 const KEY = "kira-forge-v1";
 const $ = (s,r)=> (r||document).querySelector(s);
-const $ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const now = () => new Date();
 const hhmm = d => d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
-F.$ = $; F.$ = $; F.esc = esc;
+F.$ = $; F.$$ = $$; F.esc = esc;
 
 /* ---------------- state ---------------- */
 const STARTER = {
@@ -758,7 +758,7 @@ F.activity = function(txt){ $("#sbActivity").textContent = txt; };
 F.pipe = function(stage, bad){
   const order = ["edit","save","build","check","ready"];
   const i = order.indexOf(stage);
-  $("#pipeline i").forEach((d,k)=>{
+  $$("#pipeline i").forEach((d,k)=>{
     d.classList.toggle("on", k<=i && !bad);
     d.classList.toggle("err", !!bad && k===i);
   });
@@ -1021,21 +1021,21 @@ document.addEventListener("keydown", e=>{
 /* ---------------- view / pane switching ---------------- */
 F.setView = function(v){
   F.state.view = v;
-  $("#viewSwitch button").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
+  $$("#viewSwitch button").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
   $("#editorWrap").hidden = v !== "code";
   $("#previewPane").hidden = v !== "preview";
   $("#diffPane").hidden = v !== "diff";
   if(v === "preview" && !F._previewDoc) F.runPreview();
   if(v === "preview") F.runPreview();
 };
-$("#viewSwitch button").forEach(b=> b.onclick = ()=> F.setView(b.dataset.view));
+$$("#viewSwitch button").forEach(b=> b.onclick = ()=> F.setView(b.dataset.view));
 F.setPane = function(p){
   document.body.dataset.pane = p;
-  $("#mobnav button").forEach(b=> b.classList.toggle("on", b.dataset.pane===p));
+  $$("#mobnav button").forEach(b=> b.classList.toggle("on", b.dataset.pane===p));
   if(p==="preview") F.setView("preview");
   if(p==="code") F.setView(F.state.view==="preview"?"code":F.state.view);
 };
-$("#mobnav button").forEach(b=> b.onclick = ()=> F.setPane(b.dataset.pane));
+$$("#mobnav button").forEach(b=> b.onclick = ()=> F.setPane(b.dataset.pane));
 
 /* ---------------- search ---------------- */
 function doSearch(q){
@@ -1059,7 +1059,7 @@ function doSearch(q){
     const post = esc(h.text.slice(i+q.length, i+q.length+40));
     return '<div class="sr-item" data-p="'+esc(h.path)+'" data-l="'+h.line+'"><b>'+esc(h.path)+':'+h.line+'</b><span>'+pre+'<em>'+mid+'</em>'+post+'</span></div>';
   }).join("");
-  $(".sr-item", box).forEach(el=> el.onclick = ()=>{
+  $$(".sr-item", box).forEach(el=> el.onclick = ()=>{
     F.openFile(el.dataset.p, +el.dataset.l);
     F.setPane("code");
   });
@@ -1176,8 +1176,8 @@ function renderLogs(){
   prob.innerHTML = errs.length ? errs.slice(-60).map(fmt).join("") : '<div class="empty">لا مشاكل ✓</div>';
   $("#consoleCount").textContent = logs.length;
   $("#problemCount").textContent = errs.length;
-  $(".loc", cons).forEach(el=> el.onclick = ()=> F.openFile(el.dataset.f, +el.dataset.l));
-  $(".loc", prob).forEach(el=> el.onclick = ()=> F.openFile(el.dataset.f, +el.dataset.l));
+  $$(".loc", cons).forEach(el=> el.onclick = ()=> F.openFile(el.dataset.f, +el.dataset.l));
+  $$(".loc", prob).forEach(el=> el.onclick = ()=> F.openFile(el.dataset.f, +el.dataset.l));
   cons.scrollTop = cons.scrollHeight;
 }
 F.renderLogs = renderLogs;
@@ -1440,7 +1440,7 @@ F.progress = function(){
   $("#stgSpec").textContent = spec+"%"; $("#stgDesign").textContent = design+"%";
   $("#stgImpl").textContent = impl+"%"; $("#stgTest").textContent = test+"%";
   $("#stgDocs").textContent = docs+"%";
-  $("#stages .stg").forEach(el=>{
+  $$("#stages .stg").forEach(el=>{
     const k = el.dataset.k;
     const v = {spec, design, impl, test, docs}[k];
     el.classList.toggle("done", v >= 80);
@@ -1603,10 +1603,10 @@ $("#btnPopPreview").onclick = ()=>{
   w.document.write(F._previewDoc || "<h1>شغّل المعاينة الأول</h1>");
   w.document.close();
 };
-$(".bt").forEach(b=> b.onclick = ()=>{
-  $(".bt").forEach(x=> x.classList.remove("on"));
+$$(".bt").forEach(b=> b.onclick = ()=>{
+  $$(".bt").forEach(x=> x.classList.remove("on"));
   b.classList.add("on");
-  $(".bp").forEach(p=> p.classList.remove("on"));
+  $$(".bp").forEach(p=> p.classList.remove("on"));
   $("#bp-"+b.dataset.bt).classList.add("on");
 });
 $("#btnClearPanel").onclick = ()=>{
